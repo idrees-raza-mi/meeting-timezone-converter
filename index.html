@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#667eea">
+    <title>Meeting Time Zone Converter - Schedule Across Time Zones | Free Tool</title>
+    <meta name="description" content="Free meeting time zone converter for remote teams. Convert meeting times across 34+ time zones instantly. Share links with your team - no registration required.">
+    <meta name="keywords" content="meeting time converter, timezone converter, schedule meeting, time zones, remote work, international meetings, world clock, team scheduling">
+    <meta name="author" content="Meeting Time Zone Converter">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://timezone-sync.netlify.app">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://timezone-sync.netlify.app">
+    <meta property="og:title" content="Meeting Time Zone Converter - Schedule Across Time Zones">
+    <meta property="og:description" content="Free meeting time zone converter for remote teams. Convert meeting times across 200+ time zones instantly. Share links with your team.">
+    <meta property="og:site_name" content="TimeZone Sync">
+    <meta property="og:image" content="https://timezone-sync.netlify.app/og-image.png">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://timezone-sync.netlify.app">
+    <meta name="twitter:title" content="TimeZone Sync - Meeting Time Zone Converter">
+    <meta name="twitter:description" content="Free meeting time zone converter for remote teams. Convert meeting times across 200+ time zones instantly.">
+    <meta name="twitter:image" content="https://timezone-sync.netlify.app/og-image.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+    
+    <!-- Preload critical resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX" crossorigin="anonymous"></script>
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "TimeZone Sync - Meeting Time Zone Converter",
+      "description": "Free meeting time zone converter for remote teams. Convert meeting times across 200+ time zones instantly.",
+      "url": "https://timezone-sync.netlify.app",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Convert meeting times across multiple time zones",
+        "Share meeting times via URL",
+        "Mobile responsive design",
+        "No registration required",
+        "200+ supported time zones",
+        "Dark/Light theme support"
+      ]
+    }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="logo-section">
+            <div class="logo">🌍</div>
+            <h2 class="logo-text">TimeZone Sync</h2>
+        </div>
+        
+        <header>
+            <div class="header-content">
+                <div class="title-section">
+                    <h1>Meeting Time Zone Converter</h1>
+                    <p>Schedule meetings across time zones and share with your team</p>
+                </div>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark/light mode" title="Switch theme">
+                    <span class="theme-icon sun-icon">☀️</span>
+                    <span class="theme-icon moon-icon">🌙</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Top Banner Ad -->
+        <div class="ad-banner ad-top">
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-XXXXXXXXXX"
+                 data-ad-slot="XXXXXXXXXX"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+            <script>
+                 (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+        </div>
+
+        <main>
+            <div class="input-section">
+                <div class="form-group">
+                    <label for="meeting-date">Meeting Date</label>
+                    <input type="date" id="meeting-date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="meeting-time">Meeting Time</label>
+                    <input type="time" id="meeting-time" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="base-timezone">Your Time Zone</label>
+                    <select id="base-timezone" required>
+                        <option value="">Select your timezone...</option>
+                        <!-- Populated by JavaScript -->
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="target-timezones">Add Time Zones for Participants</label>
+                    <select id="target-timezones">
+                        <option value="">Select a timezone to add...</option>
+                        <!-- Populated by JavaScript -->
+                    </select>
+                    <small class="help-text">Search and select timezones one by one to add to your meeting</small>
+                </div>
+
+                <div class="selected-timezones" id="selected-timezones">
+                    <!-- Selected timezones will appear here -->
+                </div>
+
+                <button id="convert-btn" class="convert-btn">Convert Times</button>
+            </div>
+
+            <div class="results-section" id="results-section" style="display: none;">
+                <h2>Meeting Times</h2>
+                <div class="meeting-times" id="meeting-times">
+                    <!-- Converted times will appear here -->
+                </div>
+                
+                <div class="share-section">
+                    <button id="share-btn" class="share-btn">📋 Copy Share Link</button>
+                    <div id="share-message" class="share-message"></div>
+                </div>
+                
+                <!-- Results Bottom Ad -->
+                <div class="ad-banner ad-results">
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-XXXXXXXXXX"
+                         data-ad-slot="XXXXXXXXXX"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>
+                         (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
+                </div>
+            </div>
+        </main>
+
+        <!-- Sidebar/Bottom Mobile Ad -->
+        <div class="ad-sidebar">
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-XXXXXXXXXX"
+                 data-ad-slot="XXXXXXXXXX"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+            <script>
+                 (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+        </div>
+
+        <footer>
+            <p>Free tool for remote teams • No registration required</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

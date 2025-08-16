@@ -1,0 +1,18 @@
+# Netlify redirects and headers
+
+# Redirect all traffic to HTTPS
+http://timezone-sync.netlify.app/* https://timezone-sync.netlify.app/:splat 301!
+
+# Headers for security and performance
+/*
+  X-Frame-Options: DENY
+  X-XSS-Protection: 1; mode=block
+  X-Content-Type-Options: nosniff
+  Cache-Control: public, max-age=31536000
+  
+# Cache static assets for 1 year
+/styles.css
+  Cache-Control: public, max-age=31536000
+  
+/script.js
+  Cache-Control: public, max-age=31536000
